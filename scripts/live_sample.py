@@ -1,6 +1,6 @@
 """Run the REAL local model (Ollama) on a small, fixed sample and record the outputs for replay.
 
-Usage (from repo root):  .venv\\Scripts\\python scripts\\live_sample.py [N]
+Usage (from repo root):  .venv\\Scripts\\python scripts\\live_sample.py [END [START]]
 Writes: replay/recordings.jsonl (model outputs), var/live_sample.json (summary). Prints per-response
 latency and what the verifier accepted/rejected, so prompt problems are visible before a full run.
 This is a smoke test of the real adapter, not a quality evaluation (sample is tiny and unlabelled).
@@ -30,13 +30,14 @@ SAMPLE = [
 
 def main() -> None:
     n = int(sys.argv[1]) if len(sys.argv) > 1 else len(SAMPLE)
+    start = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     s = load_settings()
     s = type(s)(**{**s.__dict__, "llm_mode": "live_local"})
     provider = make_provider(s, Path(s.replay_path), record=True)
     cfg = AnalysisConfig("live_local", provider.model)
     conn = open_db("var/explore.db")
     out = []
-    for pid, eng in SAMPLE[:n]:
+    for pid, eng in SAMPLE[start:n]:
         row = conn.execute("SELECT r.*, p.text q FROM responses r JOIN prompts p ON p.dataset_id=r.dataset_id AND "
                            "p.prompt_id=r.prompt_id WHERE r.prompt_id=? AND r.engine=?", (pid, eng)).fetchone()
         cits = [dict(c) for c in conn.execute("SELECT url, domain FROM citations WHERE response_id=?", (row["response_id"],))]
@@ -51,7 +52,7 @@ def main() -> None:
         out.append({"prompt_id": pid, "engine": eng, "seconds": round(dt, 1), "result": r,
                     "attempts": [a.__dict__ for a in o.attempts]})
     Path("var").mkdir(exist_ok=True)
-    Path("var/live_sample.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
+    Path(f"var/live_sample_{start}_{n}.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
 
 
 if __name__ == "__main__":
