@@ -231,7 +231,7 @@ def main() -> int:
         "review_status": final["status"] + " (draft; NOT human-reviewed; use the review API to submit, approve or reject)",
         "report_id": rid, "version": final["version"], "provenance": c["provenance"], "coverage": c["coverage"],
         "scores_and_coverage": c["aggregates"], "diagnostics": c["diagnostics"], "remedies": c["remedies"],
-        "active_time": "to be entered by the candidate from docs/TIMELOG.md (not measurable by the tool)",
+        "active_time": "5.5 hours (candidate-reported; see docs/TIMELOG.md)",
     }
     p = Path(a.out)
     p.parent.mkdir(parents=True, exist_ok=True)

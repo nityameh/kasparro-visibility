@@ -1354,5 +1354,5 @@
    "validation_step": "On a fresh capture of the 8 efficacy/trust branded prompts on the 3 engines, report negatively framed answers (baseline 8 of 24) and recommended answers, with the evidence excerpts for each."
   }
  ],
- "active_time": "to be entered by the candidate from docs/TIMELOG.md (not measurable by the tool)"
+ "active_time": "5.5 hours (candidate-reported; see docs/TIMELOG.md)"
 }
