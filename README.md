@@ -175,6 +175,19 @@ score (never a zero).
 Unobservable components are excluded and the score is rescaled over observable weight; `coverage` is stored beside
 every score. Aggregates must always be split by branded / unbranded prompts and show denominators.
 
+### Counting and deduplication rules
+
+* **One response = one observation.** `answer_text` and `answer_markdown` are two views of the same answer: both are stored,
+  only `answer_text` is analysed, and they are never counted twice.
+* **Prose vs sources.** A brand mention counts only in the answer prose: URL spans and the appended `[n] https://...` sources block
+  are excluded (a name inside a link is not a mention).
+* **Citations.** Every supplied citation row is stored unchanged (`citation_id`, order, type, URL with fragments and tracking
+  parameters intact). The own-domain signal is one yes/no per response: a kasparro.com URL that appears inline and again in the sources
+  panel counts once for that response. The same URL in another answer counts for that answer too (it is a separate observation).
+  Domain match is on the host (`kasparro.com` or a subdomain), so a third-party page *about* kasparro.com (for example a site-checker URL) is not own-domain.
+  Citation presence is observable; whether the source supports the claim was **not** inspected.
+* **Denominators.** Rates use successful analyses; failed and skipped responses are counted separately and never as absence or zero.
+
 ### Reliability limits (honest)
 
 * The database gives exactly-once *recording* per (response, config). It cannot give exactly-once *model execution*:

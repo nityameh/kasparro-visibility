@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated: 2026-12-10 10:52 UTC  |  gold: `gold_v1`  |  scoring: `scoring_v1`
+Generated: 2026-12-10 11:16 UTC  |  gold: `gold_v1`  |  scoring: `scoring_v1`
 
 **How to read this.** Gold labels were written by one labeller before any tuning (see `eval/gold_v1.jsonl` meta). Selection was purposive, not random, and the sets are small, so a percentage is a description of these cases, not an estimate of accuracy on all 150 answers. Cells with support below 5 are indicative only.
 
