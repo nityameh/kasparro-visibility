@@ -37,7 +37,7 @@ CLAIM_MEASURES = ("present", "absent", "recommended", "negative", "own_domain_ci
 class Claim(_Strict):
     """A number a diagnostic relies on. Checked against the computed aggregates, never trusted as typed."""
     engine: Literal["all", "aimode", "chatgpt", "gemini"]
-    scope: Annotated[str, StringConstraints(pattern=r"^(all|branded|unbranded|intent:[a-z_]+)$")]
+    scope: Annotated[str, StringConstraints(pattern=r"^(all|branded|unbranded|intent:[a-z_]+|branded_intent:[a-z_]+)$")]
     measure: Literal["present", "absent", "recommended", "negative", "own_domain_cited", "lookalike_named"]
     numerator: int = Field(ge=0)
     denominator: int = Field(ge=1)

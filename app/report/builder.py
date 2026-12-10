@@ -64,8 +64,11 @@ def build_content(conn: sqlite3.Connection, analysis_id: str, title: str) -> dic
     for r in rows:
         grp = "branded" if is_branded(r.pop("prompt_text")) else "unbranded"
         intent = "intent:" + intent_of(r["prompt_id"])
+        scopes = [grp, "all", intent]
+        if grp == "branded":        # inclusion is expected when the prompt names the brand: read intent within that group
+            scopes.append("branded_" + intent)
         for eng in (r["engine"], "all"):
-            for g in (grp, "all", intent):
+            for g in scopes:
                 by[(eng, g)].append(r)
 
     cells = {}
@@ -101,7 +104,7 @@ def build_content(conn: sqlite3.Connection, analysis_id: str, title: str) -> dic
         "aggregates": {
             "definitions": ("rates use successful analyses as denominator; failed/skipped are counted separately and "
                             "are never scored as zero; 'branded' = prompt names Kasparro; 'intent:*' = category_v1 "
-                            "hand-assigned intent; cells with fewer than 5 successful analyses carry low_n=true"),
+                            "hand-assigned intent; 'branded_intent:*' = that intent among prompts naming Kasparro; cells with fewer than 5 successful analyses carry low_n=true"),
             "intents": {k: {"definition": v, "prompts": sum(1 for a in load_categories()["assignments"].values() if a == k)}
                         for k, v in load_categories()["intents"].items()},
             "cells": cells,

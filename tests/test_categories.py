@@ -40,6 +40,8 @@ def test_report_has_intent_cells_with_denominators_and_low_n_flag(tmp_path):
         assert cell["eligible"] == 1 and cell["successful"] == 1 and cell["denominator_for_rates"] == 1
         assert cell["low_n"] is True                      # 1 < 5: flagged as indicative only
         assert cells["all/intent:unmapped"]["successful"] == 3
+        assert cells["all/branded_intent:unmapped"]["successful"] == 3      # the one prompt names Kasparro
+        assert "all/unbranded" not in cells
         assert cont["provenance"]["category_version"] == "category_v1"
         assert cont["aggregates"]["intents"]["efficacy_trust"]["prompts"] == 13
     # the assignments used are persisted next to the dataset, with how they were made
