@@ -22,7 +22,7 @@ are kept distinct from model-quality evaluation (see `eval/`). Newest sections a
 | U13 | 2026-12-10 | The tool-permission classifier blocked two shell commands (a hardware query for RAM/GPU, and a combined diagnostics command). | RAM/GPU still unknown; affects model-size guidance only. | Not worked around. Ask the user for RAM if it matters. |
 | U14 | 2026-12-10 | **Local model is CPU-only and slow.** `ollama ps` shows `qwen2.5:7b` at 100% CPU. Measured on one 4,237-char unbranded answer: 105 s total = 60 s reading 1,616 prompt tokens (about 27 tok/s) + 42 s generating 163 tokens (about 3.9 tok/s). First call was 157 s with cold load. | A full 150-response live run is roughly 4-5 hours of CPU. The default `LLM_TIMEOUT_S=120` is too short for CPU inference of long answers (a 10k-char answer needs about 150 s to read plus generation time). | Not started unasked. Options go to the user (full run / mention-bearing subset / labelled eval subset). Raise `LLM_TIMEOUT_S` for live mode (sample script uses 240 s) and consider a smaller `LLM_MAX_OUTPUT_TOKENS`. |
 | U15 | 2026-12-10 | One live case (prompt 036, chatgpt, unbranded): the model returned real competitor names (HubSpot AEO, Quattr, AI-Netra, Forzeo, Topify, Ahrefs); the keyword baseline's lexicon would find only Ahrefs. | Early, single-case signal that the model adds value over the baseline for competitor extraction. **Not evidence of accuracy**: n=1, unlabelled, names not yet verified by the grader. | Include in the labelled evaluation; compare baseline vs model on competitors. |
-| U16 | 2026-12-10 | The first live-sample background job was killed when the previous session ended and left no output; it was rerun. Live sample so far: 1 of 6 completed (prompt 001 chatgpt: `mentioned`, negative=true, 157 s); the other 5 were still running at the time of writing. | Sample results are incomplete here. | Results to be appended when the job finishes. No prompt tuning has been done, and the sample is unlabelled, so it is a smoke test only. |
+| U16 | 2026-12-10 | The first live-sample background job was killed when the previous session ended and left no output; it was rerun. Live sample completed 5/5 on rerun (plus the first): 6/6 succeeded, 0 timeouts, 0 retries; latencies 106-199 s (one 30 s outlier, probably Ollama's prompt cache from an identical earlier request). | Sample results are incomplete here. | Smoke test only: no prompt tuning has been done and the sample is unlabelled. Verifier visibly dropped an unsupported rank on prompt 003. |
 
 ## Step 0 / 1 results
 
@@ -59,3 +59,16 @@ are kept distinct from model-quality evaluation (see `eval/`). Newest sections a
 
 Own-domain (kasparro.com) citation present: 14 of 75 branded responses, 0 of 75 unbranded. Negative framing (stub heuristic, unverified): 8 of 75 branded.
 These label splits for mentioned vs recommended come from a deliberately naive keyword baseline and are **not** quality-verified; the absent/present split is exact (text rule).
+
+## Live run of mention-bearing answers (started 2026-12-10)
+
+Change made first: `skip_model_when_absent` (default true). When text rules find no literal mention, `absent` is exact, so
+the model is skipped and the result is flagged `absent_decided_by_rules_no_model_call` + `competitors_lexicon_only`.
+Trade-off: competitors for those answers come from a small lexicon only (the model found real names such as HubSpot AEO,
+Quattr, Topify on an unbranded answer where the lexicon finds only Ahrefs). Also: `AnalysisConfig.from_dict` so restart/retry
+rebuild the same config hash (a latent bug found while adding the flag); defaults raised to timeout 420 s, 500 output tokens.
+Tests: 112 passed (3 new: no model call for absent, mention still goes to model, flag is part of config identity and survives a
+stored-config roundtrip; 2 API tests updated because mention-free answers no longer need a model).
+
+Run: `scripts/run_live_analysis.py`, resumable, records every output to `replay/recordings.jsonl`. About 72 model calls at roughly
+105-200 s each. Results appended below when it finishes.
