@@ -27,6 +27,8 @@ The database is created and migrated automatically on start (`DATABASE_PATH`, de
 .venv\Scripts\python -m uvicorn app.main:create_app --factory --reload
 # interactive API docs: http://127.0.0.1:8000/docs      health: http://127.0.0.1:8000/health
 .venv\Scripts\python -m pytest -q                       # software tests (180), no model needed
+.venv\Scripts\python scripts\smoke.py                   # keyless end-to-end check against a real server: 29 steps, ~10 s
+.venv\Scripts\python scripts\smoke.py --fixture         # same, using the built-in controlled fixture instead of the pack
 ```
 
 ## Model modes (`LLM_MODE` in `.env`, or `"mode"` per analysis request)
