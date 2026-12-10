@@ -17,6 +17,15 @@ LOW_N = 5      # cells with fewer successful analyses are flagged: indicative on
 ENGINES = ("aimode", "chatgpt", "gemini")
 
 
+def _quality_note(mode: str) -> str:
+    if mode == "stub":
+        return "keyword baseline, no model: model-quality results are UNVERIFIED (stub mode)"
+    if mode == "replay":
+        return ("replay of outputs recorded from a live local-model run: reproduces those outputs but is NOT an independent quality trial; "
+                "measured model quality is in the labelled evaluation (eval/results/latest/report.md)")
+    return "live local model; quality claims require the labelled evaluation"
+
+
 def _rate(num: int, den: int) -> float | None:
     return round(num / den, 4) if den else None
 
@@ -92,9 +101,7 @@ def build_content(conn: sqlite3.Connection, analysis_id: str, title: str) -> dic
             "verifier_version": cfg.get("verifier_version"), "category_version": CATEGORY_VERSION,
             "skip_model_when_absent": cfg.get("skip_model_when_absent", False), "config_hash": run["config_hash"],
             "capture": "historical snapshot, 2026-07-31, India/en via DataForSEO; not a current ranking",
-            "quality_note": ("model-quality results are UNVERIFIED in replay/stub modes"
-                             if run["execution_mode"] in ("replay", "stub") else
-                             "live local model; quality claims require the labelled evaluation"),
+            "quality_note": _quality_note(run["execution_mode"]),
         },
         "coverage": {
             "eligible": eligible, "successful": jobs.get("done", 0), "failed": jobs.get("failed", 0),

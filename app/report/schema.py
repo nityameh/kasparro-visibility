@@ -51,7 +51,7 @@ class Diagnostic(_Strict):
     possible_explanation: Text       # hypothesis, labelled as such
     test_to_confirm: Text            # evidence that would test the hypothesis
     evidence: list[EvidenceRef] = Field(min_length=1, max_length=10)
-    claims: list[Claim] = Field(default_factory=list, max_length=8)   # machine-checkable numbers behind recorded_pattern
+    claims: list[Claim] = Field(default_factory=list, max_length=12)   # machine-checkable numbers behind recorded_pattern
 
 
 class Remedy(_Strict):

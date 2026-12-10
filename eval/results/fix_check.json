@@ -1,0 +1,67 @@
+{
+ "verifier": "verify_v2",
+ "model": "qwen2.5:7b",
+ "results": [
+  {
+   "target": "013:aimode",
+   "response_id": "35b7cd2b-eef2-4767-84a7-c9e6aff8fcf5",
+   "result": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 0,
+    "competitors": [
+     "AthenaHQ",
+     "Dageno AI",
+     "Analyze AI"
+    ],
+    "flags": [
+     "repaired_after_presence_contradiction",
+     "score_partial_coverage"
+    ],
+    "calls": 2,
+    "wall_s": 54.9
+   }
+  },
+  {
+   "target": "006:aimode",
+   "response_id": "8f761923-2485-4a8f-817a-563bc1396fbf",
+   "result": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 0,
+    "competitors": [
+     "Strajist.ai",
+     "RanksPro"
+    ],
+    "flags": [
+     "repaired_after_presence_contradiction",
+     "score_partial_coverage"
+    ],
+    "calls": 2,
+    "wall_s": 75.4
+   }
+  },
+  {
+   "target": "004:aimode",
+   "response_id": "67b714d5-bf90-42c2-a360-1d1d3149c1f8",
+   "result": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 0,
+    "competitors": [],
+    "flags": [
+     "evidence_not_found:negative",
+     "evidence_not_near_mention:negative",
+     "evidence_not_near_mention:negative",
+     "negative_unsupported_dropped",
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 134.4
+   }
+  }
+ ]
+}

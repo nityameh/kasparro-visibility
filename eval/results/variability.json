@@ -1,0 +1,184 @@
+{
+ "model": "qwen2.5:7b",
+ "cases": [
+  {
+   "case_id": "t03",
+   "run1": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "recommended",
+    "negative": 0,
+    "competitors": [
+     "Profound"
+    ],
+    "flags": [
+     "rank_unsupported_dropped",
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 102.3
+   },
+   "run2": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "recommended",
+    "negative": 0,
+    "competitors": [
+     "Profound"
+    ],
+    "flags": [
+     "rank_unsupported_dropped",
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 25.4
+   },
+   "same_status": true,
+   "same_negative": true,
+   "competitor_jaccard": 1.0
+  },
+  {
+   "case_id": "t01",
+   "run1": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 1,
+    "competitors": [],
+    "flags": [
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 71.3
+   },
+   "run2": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 1,
+    "competitors": [],
+    "flags": [
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 50.3
+   },
+   "same_status": true,
+   "same_negative": true,
+   "competitor_jaccard": 1.0
+  },
+  {
+   "case_id": "f10",
+   "run1": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 0,
+    "competitors": [
+     "Okara",
+     "AirOps",
+     "Chosenly"
+    ],
+    "flags": [
+     "evidence_not_found:recommendation",
+     "recommendation_unsupported_downgraded",
+     "rank_unsupported_dropped",
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 107.2
+   },
+   "run2": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 0,
+    "competitors": [
+     "Okara",
+     "AirOps",
+     "Chosenly"
+    ],
+    "flags": [
+     "evidence_not_found:recommendation",
+     "recommendation_unsupported_downgraded",
+     "rank_unsupported_dropped",
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 38.5
+   },
+   "same_status": true,
+   "same_negative": true,
+   "competitor_jaccard": 1.0
+  },
+  {
+   "case_id": "f06",
+   "run1": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 1,
+    "competitors": [
+     "Profound"
+    ],
+    "flags": [
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 67.6
+   },
+   "run2": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "mentioned",
+    "negative": 1,
+    "competitors": [
+     "Profound"
+    ],
+    "flags": [
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 27.2
+   },
+   "same_status": true,
+   "same_negative": true,
+   "competitor_jaccard": 1.0
+  },
+  {
+   "case_id": "f17",
+   "run1": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "recommended",
+    "negative": 0,
+    "competitors": [],
+    "flags": [
+     "lookalike_names_present:kaspr",
+     "rank_unsupported_dropped",
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 44.7
+   },
+   "run2": {
+    "status": "ok",
+    "failure_reason": null,
+    "kasparro_status": "recommended",
+    "negative": 0,
+    "competitors": [],
+    "flags": [
+     "lookalike_names_present:kaspr",
+     "rank_unsupported_dropped",
+     "score_partial_coverage"
+    ],
+    "calls": 1,
+    "wall_s": 43.7
+   },
+   "same_status": true,
+   "same_negative": true,
+   "competitor_jaccard": 1.0
+  }
+ ],
+ "summary": "Config: `qwen2.5:7b` via Ollama, temperature 0, num_ctx 8192, max 500 output tokens, CPU only, cost 0 (local). 5 cases x 2 runs. Same status 5/5; same negative 5/5; mean competitor Jaccard 1.0; wall time per call 102.3/25.4 s, 71.3/50.3 s, 107.2/38.5 s, 67.6/27.2 s, 44.7/43.7 s."
+}

@@ -4,9 +4,11 @@ Backend that turns 50 prompts and 150 saved AI answers (ChatGPT, Gemini, Google 
 into transparent visibility scores, evidence-backed diagnostics and prioritised remedies,
 with a human review gate that controls export.
 
-> **Status: Phases 1-2 complete** (ingest, analysis engine, resumable runner, reports, review, expiry, export gate).
-> Phase 3 (evaluation harness, diagnostics/remedies content, decision note) is not built yet.
-> See `docs/VERIFICATION.md` for test results and unexpected findings.
+> **Status: all three phases built** (ingest, analysis engine, resumable runner, reports, review, expiry, export gate,
+> labelled evaluation, generated findings, decision note). Not done: see "Omissions" in `docs/DECISION_NOTE.md`.
+> `docs/VERIFICATION.md` has test results, measured numbers and every unexpected finding.
+> Deliverables: `output/analysis_output.json` (scores, coverage, 3 diagnostics, 3 remedies; a DRAFT, not human-reviewed),
+> `docs/DECISION_NOTE.md`, `eval/` (hand labels, runner, results), `docs/TIMELOG.md` (to be filled by the candidate).
 
 ## Setup (Windows PowerShell; Python 3.11+)
 
@@ -24,7 +26,7 @@ The database is created and migrated automatically on start (`DATABASE_PATH`, de
 ```powershell
 .venv\Scripts\python -m uvicorn app.main:create_app --factory --reload
 # interactive API docs: http://127.0.0.1:8000/docs      health: http://127.0.0.1:8000/health
-.venv\Scripts\python -m pytest -q                       # software tests (144), no model needed
+.venv\Scripts\python -m pytest -q                       # software tests (180), no model needed
 ```
 
 ## Model modes (`LLM_MODE` in `.env`, or `"mode"` per analysis request)
@@ -116,6 +118,28 @@ Invoke-RestMethod -Uri "$B/reports/$rid/events" -Headers $A        # audit trail
 | Restart | State and deadlines are stored timestamps compared with the server clock, so pending reviews, approvals and expiry all survive a restart. |
 | Evidence integrity | Every diagnostic must cite response IDs in the analysed dataset with an excerpt that appears in that response; every remedy must cite existing diagnostics. Checked on edit and again at submit. Computed sections (coverage, aggregates) cannot be edited. |
 
+## Evaluation (labelled cases, baseline vs model, one command)
+
+```powershell
+.venv\Scripts\python -m app.evaluation.run                         # baseline + model replayed from recordings -> eval\results\latest\report.md
+.venv\Scripts\python -m app.evaluation.run --model-mode none       # keyless: baseline + deterministic checks only
+.venv\Scripts\python -m app.evaluation.run --model-mode live_local # real local model on the labelled cases (about 35-40 min on CPU), records outputs
+```
+
+* `eval/gold_v1.jsonl`: 29 hand-labelled cases (7 `tune`, 19 `final`, 3 synthetic `edge`), each with verbatim evidence that the
+  grader re-checks against the source. The `final` split was never used to change code or prompts. One labeller; see the file header.
+* `eval/score_cases_v1.json`: 12 hand-calculated score examples checked against `compute_score`, separately from model quality.
+* The report gives per-label precision/recall, a confusion matrix, eligible/successful/failed/skipped counts (a failure counts as a
+  miss), every disagreement with the gold labels, and the limits of the grader. A model never grades a model.
+* Replay recordings (`replay/recordings.jsonl`) are **not in the repository**. Without them the `model (replay)` system fails visibly
+  ("no recording") and the report says so; the baseline and arithmetic checks still run. To produce your own: run the live command above.
+* Other commands: `python scripts/run_live_analysis.py [live_local|replay]` (full analysis, resumable, writes the database),
+  `python scripts/record_missing.py` (fill recordings), `python scripts/live_eval_extras.py fix|repeat` (live re-check and repeatability),
+  `python scripts/build_findings.py --db var/final.db --analysis-id ID` (draft findings from stored results; validates every number and quote).
+* Prompt categories: `app/report/category_v1.json` (hand-assigned intent, 6 classes) plus a computed branded flag.
+
+Prompt/response data stays out of Git (see `.gitignore`); `eval/gold_v1.jsonl` holds only short excerpts, so keep this repository private.
+
 ## How it is put together
 
 ```
@@ -123,11 +147,14 @@ app/api        auth (token -> role from config), structured errors, routes
 app/ingest     validation + content-hash idempotent import, partial-failure reporting
 app/analysis   rules (mentions), providers (ollama/replay/stub/fault), structured call + retry,
                verifier, scoring_v1, per-response pipeline, resumable runner, background executor
-app/report     report content schema (computed vs editable parts) + deterministic aggregates
+app/report     report content schema (computed vs editable parts), deterministic aggregates, categories, claim checks
+app/evaluation gold loader + integrity checks, metrics, harness (baseline vs model), report writer, CLI
 app/review     version/review state machine, expiry, export gate (no HTTP code)
 app/db         SQLite schema (migrations 001 core, 002 reports/review), connection + BEGIN IMMEDIATE transactions
 tests/         software tests with scripted providers (mechanics, not model quality)
-scripts/       live_sample.py - smoke-test the real model on a tiny fixed sample
+scripts/       live run, record_missing, live_eval_extras, build_findings, live_sample
+eval/          gold labels, hand-computed score cases, generated results
+output/        analysis_output.json (draft findings for human review)
 docs/          TIMELOG.md, VERIFICATION.md (results + unexpected findings)
 ```
 
@@ -153,4 +180,6 @@ every score. Aggregates must always be split by branded / unbranded prompts and 
 * The database gives exactly-once *recording* per (response, config). It cannot give exactly-once *model execution*:
   a crash after the model returns but before the result commits re-runs that call on resume (billed twice if hosted).
 * Single-process assumption: startup releases jobs orphaned by a dead process.
-* Text that names Kasparro beside a recommendation cue cannot be told apart from a genuine recommendation.
+* Text that names Kasparro beside a recommendation cue cannot be told apart from a genuine recommendation, and the model can be
+  talked into labelling an injected instruction as a recommendation (edge case `e03`, a documented known failure).
+* The model over-calls `recommended` (measured precision in the evaluation report): do not act on recommendation counts alone.

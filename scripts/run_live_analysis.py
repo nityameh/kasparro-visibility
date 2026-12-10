@@ -28,9 +28,12 @@ from app.ingest.importer import import_dataset, parse_records, read_pack_dir  # 
 
 
 def main() -> None:
-    s = replace(load_settings(), llm_mode="live_local")
-    provider = make_provider(s, Path(s.replay_path), record=True)
-    cfg = AnalysisConfig("live_local", provider.model, skip_model_when_absent=s.skip_model_when_absent)
+    mode = sys.argv[1] if len(sys.argv) > 1 else "live_local"      # `replay` re-runs from recorded live outputs, keyless
+    if mode not in ("live_local", "replay"):
+        raise SystemExit("usage: run_live_analysis.py [live_local|replay]")
+    s = replace(load_settings(), llm_mode=mode)
+    provider = make_provider(s, Path(s.replay_path), record=(mode == "live_local"))
+    cfg = AnalysisConfig(mode, provider.model, skip_model_when_absent=s.skip_model_when_absent)
     conn = open_db(s.database_path)
     print(f"model={provider.model} timeout={s.llm_timeout_s}s retries={s.llm_max_retries} "
           f"skip_model_when_absent={cfg.skip_model_when_absent} db={s.database_path} recordings={s.replay_path}", flush=True)

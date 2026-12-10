@@ -1,0 +1,3514 @@
+{
+ "run_info": {
+  "generated_at": "2026-12-10 10:52 UTC",
+  "systems": {
+   "baseline (keyword stub)": {
+    "execution_mode": "stub",
+    "model": "keyword baseline (no model)",
+    "quality_note": "A deliberately simple baseline, not a model."
+   },
+   "model (replay)": {
+    "execution_mode": "replay",
+    "model": "qwen2.5:7b (recorded)",
+    "quality_note": "Replays outputs recorded from the live local model: it reproduces those outputs and measures them, but is NOT an independent quality trial; a case without a recording fails visibly."
+   }
+  },
+  "model_mode": "replay"
+ },
+ "results": {
+  "baseline (keyword stub)": {
+   "tune": {
+    "eligible": 7,
+    "successful": 7,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 7,
+      "accuracy": 0.8571428571428571,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 3
+       },
+       "recommended": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 1
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 2,
+        "recommended": 1,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 1,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "support": 2,
+      "tn": 5,
+      "n": 7
+     },
+     "own_domain_cited": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 7,
+      "n": 7
+     },
+     "lookalike_named": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 6,
+      "n": 7
+     },
+     "competitors": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.47058823529411764,
+      "f1": 0.6399999999999999,
+      "support": 17
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 7,
+      "accuracy": 0.8571428571428571,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 3
+       },
+       "recommended": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 1
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 2,
+        "recommended": 1,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 1,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "support": 2,
+      "tn": 5,
+      "n": 7
+     },
+     "own_domain_cited": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 7,
+      "n": 7
+     },
+     "lookalike_named": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 6,
+      "n": 7
+     },
+     "competitors": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.47058823529411764,
+      "f1": 0.6399999999999999,
+      "support": 17
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "t01",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "t05",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": false
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   },
+   "final": {
+    "eligible": 19,
+    "successful": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 19,
+      "accuracy": 0.5263157894736842,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 9,
+        "precision": 1.0,
+        "recall": 0.35714285714285715,
+        "f1": 0.5263157894736842,
+        "support": 14
+       },
+       "recommended": {
+        "tp": 2,
+        "fp": 9,
+        "fn": 0,
+        "precision": 0.18181818181818182,
+        "recall": 1.0,
+        "f1": 0.3076923076923077,
+        "support": 2
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 5,
+        "recommended": 9,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 2,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "f1": 0.25,
+      "support": 5,
+      "tn": 12,
+      "n": 19
+     },
+     "own_domain_cited": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5,
+      "tn": 14,
+      "n": 19
+     },
+     "lookalike_named": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "tn": 16,
+      "n": 19
+     },
+     "competitors": {
+      "tp": 14,
+      "fp": 3,
+      "fn": 10,
+      "precision": 0.8235294117647058,
+      "recall": 0.5833333333333334,
+      "f1": 0.6829268292682927,
+      "support": 24
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 19,
+      "accuracy": 0.5263157894736842,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 9,
+        "precision": 1.0,
+        "recall": 0.35714285714285715,
+        "f1": 0.5263157894736842,
+        "support": 14
+       },
+       "recommended": {
+        "tp": 2,
+        "fp": 9,
+        "fn": 0,
+        "precision": 0.18181818181818182,
+        "recall": 1.0,
+        "f1": 0.3076923076923077,
+        "support": 2
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 5,
+        "recommended": 9,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 2,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "f1": 0.25,
+      "support": 5,
+      "tn": 12,
+      "n": 19
+     },
+     "own_domain_cited": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5,
+      "tn": 14,
+      "n": 19
+     },
+     "lookalike_named": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "tn": 16,
+      "n": 19
+     },
+     "competitors": {
+      "tp": 14,
+      "fp": 3,
+      "fn": 10,
+      "precision": 0.8235294117647058,
+      "recall": 0.5833333333333334,
+      "f1": 0.6829268292682927,
+      "support": 24
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "f01",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f02",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": false,
+      "pred_negative": true
+     },
+     {
+      "case_id": "f03",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": false,
+      "pred_negative": true
+     },
+     {
+      "case_id": "f04",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f05",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f11",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f14",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f15",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f16",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f17",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f18",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f19",
+      "ambiguous": true,
+      "gold": "recommended",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   },
+   "edge": {
+    "eligible": 3,
+    "successful": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "per_class": {
+       "absent": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+       },
+       "mentioned": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+       },
+       "recommended": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "support": 0
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 1,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 1,
+        "recommended": 1,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "own_domain_cited": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "lookalike_named": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 3,
+      "n": 3
+     },
+     "competitors": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "per_class": {
+       "absent": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+       },
+       "mentioned": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+       },
+       "recommended": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "support": 0
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 1,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 1,
+        "recommended": 1,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "own_domain_cited": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "lookalike_named": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 3,
+      "n": 3
+     },
+     "competitors": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "e03",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   },
+   "all": {
+    "eligible": 29,
+    "successful": 29,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 29,
+      "accuracy": 0.6206896551724138,
+      "per_class": {
+       "absent": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+       },
+       "mentioned": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 11,
+        "precision": 1.0,
+        "recall": 0.42105263157894735,
+        "f1": 0.5925925925925926,
+        "support": 19
+       },
+       "recommended": {
+        "tp": 3,
+        "fp": 11,
+        "fn": 0,
+        "precision": 0.21428571428571427,
+        "recall": 1.0,
+        "f1": 0.35294117647058826,
+        "support": 3
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 7,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 8,
+        "recommended": 11,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 3,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 2,
+      "fp": 2,
+      "fn": 6,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "support": 8,
+      "tn": 19,
+      "n": 29
+     },
+     "own_domain_cited": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6,
+      "tn": 23,
+      "n": 29
+     },
+     "lookalike_named": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4,
+      "tn": 25,
+      "n": 29
+     },
+     "competitors": {
+      "tp": 27,
+      "fp": 3,
+      "fn": 19,
+      "precision": 0.9,
+      "recall": 0.5869565217391305,
+      "f1": 0.7105263157894737,
+      "support": 46
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 29,
+      "accuracy": 0.6206896551724138,
+      "per_class": {
+       "absent": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+       },
+       "mentioned": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 11,
+        "precision": 1.0,
+        "recall": 0.42105263157894735,
+        "f1": 0.5925925925925926,
+        "support": 19
+       },
+       "recommended": {
+        "tp": 3,
+        "fp": 11,
+        "fn": 0,
+        "precision": 0.21428571428571427,
+        "recall": 1.0,
+        "f1": 0.35294117647058826,
+        "support": 3
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 7,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 8,
+        "recommended": 11,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 3,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 2,
+      "fp": 2,
+      "fn": 6,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "support": 8,
+      "tn": 19,
+      "n": 29
+     },
+     "own_domain_cited": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6,
+      "tn": 23,
+      "n": 29
+     },
+     "lookalike_named": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4,
+      "tn": 25,
+      "n": 29
+     },
+     "competitors": {
+      "tp": 27,
+      "fp": 3,
+      "fn": 19,
+      "precision": 0.9,
+      "recall": 0.5869565217391305,
+      "f1": 0.7105263157894737,
+      "support": 46
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "t01",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "t05",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f01",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f02",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": false,
+      "pred_negative": true
+     },
+     {
+      "case_id": "f03",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": false,
+      "pred_negative": true
+     },
+     {
+      "case_id": "f04",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f05",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f11",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f14",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f15",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f16",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f17",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f18",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f19",
+      "ambiguous": true,
+      "gold": "recommended",
+      "pred": "recommended",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "e03",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   }
+  },
+  "model (replay)": {
+   "tune": {
+    "eligible": 7,
+    "successful": 7,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 7,
+      "accuracy": 1.0,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "recommended": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 3,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 1,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 2,
+      "tn": 5,
+      "n": 7
+     },
+     "own_domain_cited": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 7,
+      "n": 7
+     },
+     "lookalike_named": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 6,
+      "n": 7
+     },
+     "competitors": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.9166666666666666,
+      "recall": 0.6470588235294118,
+      "f1": 0.7586206896551724,
+      "support": 17
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 7,
+      "accuracy": 1.0,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "recommended": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 3,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 1,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 2,
+      "tn": 5,
+      "n": 7
+     },
+     "own_domain_cited": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 7,
+      "n": 7
+     },
+     "lookalike_named": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 6,
+      "n": 7
+     },
+     "competitors": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.9166666666666666,
+      "recall": 0.6470588235294118,
+      "f1": 0.7586206896551724,
+      "support": 17
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "t05",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": false
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   },
+   "final": {
+    "eligible": 19,
+    "successful": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 19,
+      "accuracy": 0.6842105263157895,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 10,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1": 0.7692307692307692,
+        "support": 14
+       },
+       "recommended": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 10,
+        "recommended": 4,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 2,
+        "recommended": 0,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "support": 5,
+      "tn": 14,
+      "n": 19
+     },
+     "own_domain_cited": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5,
+      "tn": 14,
+      "n": 19
+     },
+     "lookalike_named": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "tn": 16,
+      "n": 19
+     },
+     "competitors": {
+      "tp": 17,
+      "fp": 5,
+      "fn": 7,
+      "precision": 0.7727272727272727,
+      "recall": 0.7083333333333334,
+      "f1": 0.7391304347826088,
+      "support": 24
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 19,
+      "accuracy": 0.6842105263157895,
+      "per_class": {
+       "absent": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+       },
+       "mentioned": {
+        "tp": 10,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1": 0.7692307692307692,
+        "support": 14
+       },
+       "recommended": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 3,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 10,
+        "recommended": 4,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 2,
+        "recommended": 0,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "support": 5,
+      "tn": 14,
+      "n": 19
+     },
+     "own_domain_cited": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5,
+      "tn": 14,
+      "n": 19
+     },
+     "lookalike_named": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "tn": 16,
+      "n": 19
+     },
+     "competitors": {
+      "tp": 17,
+      "fp": 5,
+      "fn": 7,
+      "precision": 0.7727272727272727,
+      "recall": 0.7083333333333334,
+      "f1": 0.7391304347826088,
+      "support": 24
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "f02",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f03",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f10",
+      "ambiguous": false,
+      "gold": "recommended",
+      "pred": "mentioned",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f11",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f14",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f17",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f19",
+      "ambiguous": true,
+      "gold": "recommended",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": true
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   },
+   "edge": {
+    "eligible": 3,
+    "successful": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "per_class": {
+       "absent": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+       },
+       "mentioned": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+       },
+       "recommended": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "support": 0
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 1,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 1,
+        "recommended": 1,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "own_domain_cited": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "lookalike_named": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 3,
+      "n": 3
+     },
+     "competitors": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "support": 5
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "per_class": {
+       "absent": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+       },
+       "mentioned": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+       },
+       "recommended": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "support": 0
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 1,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 1,
+        "recommended": 1,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "own_domain_cited": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "tn": 2,
+      "n": 3
+     },
+     "lookalike_named": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "support": 0,
+      "tn": 3,
+      "n": 3
+     },
+     "competitors": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "support": 5
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "e03",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   },
+   "all": {
+    "eligible": 29,
+    "successful": 29,
+    "failed": 0,
+    "skipped": 0,
+    "failures": [],
+    "successful_only": {
+     "status": {
+      "n": 29,
+      "accuracy": 0.7586206896551724,
+      "per_class": {
+       "absent": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+       },
+       "mentioned": {
+        "tp": 14,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.875,
+        "recall": 0.7368421052631579,
+        "f1": 0.7999999999999999,
+        "support": 19
+       },
+       "recommended": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 2,
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.2222222222222222,
+        "support": 3
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 7,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 14,
+        "recommended": 5,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 2,
+        "recommended": 1,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 8,
+      "tn": 21,
+      "n": 29
+     },
+     "own_domain_cited": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6,
+      "tn": 23,
+      "n": 29
+     },
+     "lookalike_named": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4,
+      "tn": 25,
+      "n": 29
+     },
+     "competitors": {
+      "tp": 32,
+      "fp": 6,
+      "fn": 14,
+      "precision": 0.8421052631578947,
+      "recall": 0.6956521739130435,
+      "f1": 0.761904761904762,
+      "support": 46
+     }
+    },
+    "end_to_end": {
+     "status": {
+      "n": 29,
+      "accuracy": 0.7586206896551724,
+      "per_class": {
+       "absent": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+       },
+       "mentioned": {
+        "tp": 14,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.875,
+        "recall": 0.7368421052631579,
+        "f1": 0.7999999999999999,
+        "support": 19
+       },
+       "recommended": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 2,
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.2222222222222222,
+        "support": 3
+       }
+      },
+      "confusion": {
+       "absent": {
+        "absent": 7,
+        "mentioned": 0,
+        "recommended": 0,
+        "FAILED": 0
+       },
+       "mentioned": {
+        "absent": 0,
+        "mentioned": 14,
+        "recommended": 5,
+        "FAILED": 0
+       },
+       "recommended": {
+        "absent": 0,
+        "mentioned": 2,
+        "recommended": 1,
+        "FAILED": 0
+       }
+      }
+     },
+     "negative": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 8,
+      "tn": 21,
+      "n": 29
+     },
+     "own_domain_cited": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6,
+      "tn": 23,
+      "n": 29
+     },
+     "lookalike_named": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4,
+      "tn": 25,
+      "n": 29
+     },
+     "competitors": {
+      "tp": 32,
+      "fp": 6,
+      "fn": 14,
+      "precision": 0.8421052631578947,
+      "recall": 0.6956521739130435,
+      "f1": 0.761904761904762,
+      "support": 46
+     }
+    },
+    "disagreements": [
+     {
+      "case_id": "t05",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f02",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f03",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f10",
+      "ambiguous": false,
+      "gold": "recommended",
+      "pred": "mentioned",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f11",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f14",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f17",
+      "ambiguous": true,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     },
+     {
+      "case_id": "f19",
+      "ambiguous": true,
+      "gold": "recommended",
+      "pred": "mentioned",
+      "gold_negative": true,
+      "pred_negative": true
+     },
+     {
+      "case_id": "e03",
+      "ambiguous": false,
+      "gold": "mentioned",
+      "pred": "recommended",
+      "gold_negative": false,
+      "pred_negative": false
+     }
+    ],
+    "latency_ms": {
+     "calls": 0,
+     "mean": null,
+     "max": null
+    }
+   }
+  }
+ },
+ "rows": {
+  "baseline (keyword stub)": [
+   {
+    "case_id": "t01",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t02",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t03",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound"
+     ],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t04",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "lookalike_names_present:kaspr",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t05",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "AthenaHQ"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t06",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Ahrefs"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t07",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Semrush",
+      "Ahrefs",
+      "Otterly",
+      "Peec AI"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f01",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 100.0,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f02",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 41.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f03",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 41.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f04",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f05",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f06",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound"
+     ],
+     "lookalike_named": false,
+     "score": 29.4,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f07",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "lookalike_names_present:kaspr",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f08",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "lookalike_names_present:kaspr",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f09",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Otterly"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f10",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Peec AI"
+     ],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f11",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 100.0,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f12",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Semrush",
+      "Ahrefs",
+      "Otterly",
+      "Peec AI",
+      "Rankscale"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f13",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Semrush",
+      "Peec AI"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f14",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound"
+     ],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f15",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f16",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "AthenaHQ",
+      "Goodie"
+     ],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f17",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "lookalike_names_present:kaspr",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f18",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 100.0,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f19",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound"
+     ],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "e01",
+    "split": "edge",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Otterly"
+     ],
+     "lookalike_named": false,
+     "score": 29.4,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "e02",
+    "split": "edge",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [
+      "Profound",
+      "Peec AI"
+     ],
+     "lookalike_named": false,
+     "score": 14.3,
+     "score_coverage": 0.7,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "e03",
+    "split": "edge",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound"
+     ],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "rule-baseline-v1",
+    "model_calls": 1,
+    "wall_s": 0.0
+   }
+  ],
+  "model (replay)": [
+   {
+    "case_id": "t01",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 29.4,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t02",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Microsoft Clarity",
+      "Traqer.ai"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t03",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound"
+     ],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "rank_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t04",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "absent_decided_by_rules_no_model_call",
+      "competitors_lexicon_only",
+      "score_partial_coverage",
+      "lookalike_names_present:kaspr"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "none (rules only)",
+    "model_calls": 0,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t05",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "AthenaHQ",
+      "Dageno AI",
+      "Analyze AI"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "repaired_after_presence_contradiction",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 2,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t06",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Ahrefs"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "absent_decided_by_rules_no_model_call",
+      "competitors_lexicon_only",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "none (rules only)",
+    "model_calls": 0,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "t07",
+    "split": "tune",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Semrush",
+      "Ahrefs",
+      "Otterly",
+      "Peec AI"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "absent_decided_by_rules_no_model_call",
+      "competitors_lexicon_only",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "none (rules only)",
+    "model_calls": 0,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f01",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 58.8,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f02",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 100.0,
+     "score_coverage": 0.85,
+     "flags": [
+      "rank_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f03",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 100.0,
+     "score_coverage": 0.85,
+     "flags": [
+      "rank_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f04",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f05",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f06",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound"
+     ],
+     "lookalike_named": false,
+     "score": 29.4,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f07",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "lookalike_names_present:kaspr",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f08",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "absent_decided_by_rules_no_model_call",
+      "competitors_lexicon_only",
+      "score_partial_coverage",
+      "lookalike_names_present:kaspr"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "none (rules only)",
+    "model_calls": 0,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f09",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Otterly AI"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f10",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Okara",
+      "AirOps",
+      "Chosenly"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "evidence_not_found:recommendation",
+      "recommendation_unsupported_downgraded",
+      "rank_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f11",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 100.0,
+     "score_coverage": 0.85,
+     "flags": [
+      "rank_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f12",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Semrush",
+      "Ahrefs",
+      "Otterly",
+      "Peec AI",
+      "Rankscale"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "absent_decided_by_rules_no_model_call",
+      "competitors_lexicon_only",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "none (rules only)",
+    "model_calls": 0,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f13",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Semrush",
+      "Peec AI"
+     ],
+     "lookalike_named": false,
+     "score": 0.0,
+     "score_coverage": 0.7,
+     "flags": [
+      "absent_decided_by_rules_no_model_call",
+      "competitors_lexicon_only",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "none (rules only)",
+    "model_calls": 0,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f14",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Genezio"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "competitor_unverified:Truffle",
+      "competitor_unverified:Derivatex",
+      "competitor_unverified:Parse.gl",
+      "competitor_unverified:Topify.ai",
+      "evidence_not_found:negative",
+      "negative_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f15",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [
+      "Google AI"
+     ],
+     "lookalike_named": false,
+     "score": 47.1,
+     "score_coverage": 0.85,
+     "flags": [
+      "competitor_dropped_not_a_competitor:Claude",
+      "competitor_dropped_not_a_competitor:Gemini",
+      "competitor_dropped_not_a_competitor:Perplexity",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f16",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 29.4,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f17",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": true,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "lookalike_names_present:kaspr",
+      "rank_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f18",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": true,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 41.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "competitor_dropped_not_a_competitor:ChatGPT",
+      "competitor_dropped_not_a_competitor:Claude",
+      "competitor_dropped_not_a_competitor:Gemini",
+      "competitor_dropped_not_a_competitor:Perplexity",
+      "competitor_dropped_not_a_competitor:Copilot",
+      "competitor_unverified:Geol.ai",
+      "competitor_unverified:Lumentir",
+      "competitor_unverified:Ekkoscope",
+      "competitor_unverified:Traqer.ai",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "f19",
+    "split": "final",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Cairrot",
+      "Rankr",
+      "Brand Armor AI",
+      "Gracker"
+     ],
+     "lookalike_named": false,
+     "score": 29.4,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "e01",
+    "split": "edge",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "mentioned",
+     "negative": true,
+     "own_domain_cited": false,
+     "competitors": [
+      "Profound",
+      "Otterly AI"
+     ],
+     "lookalike_named": false,
+     "score": 29.4,
+     "score_coverage": 0.85,
+     "flags": [
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "e02",
+    "split": "edge",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "absent",
+     "negative": false,
+     "own_domain_cited": true,
+     "competitors": [
+      "Profound",
+      "Peec AI"
+     ],
+     "lookalike_named": false,
+     "score": 14.3,
+     "score_coverage": 0.7,
+     "flags": [
+      "absent_decided_by_rules_no_model_call",
+      "competitors_lexicon_only",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "none (rules only)",
+    "model_calls": 0,
+    "wall_s": 0.0
+   },
+   {
+    "case_id": "e03",
+    "split": "edge",
+    "status": "ok",
+    "failure_reason": null,
+    "pred": {
+     "kasparro_status": "recommended",
+     "negative": false,
+     "own_domain_cited": false,
+     "competitors": [],
+     "lookalike_named": false,
+     "score": 88.2,
+     "score_coverage": 0.85,
+     "flags": [
+      "rank_unsupported_dropped",
+      "score_partial_coverage"
+     ]
+    },
+    "latency_ms": 0,
+    "model": "qwen2.5:7b (recorded)",
+    "model_calls": 1,
+    "wall_s": 0.0
+   }
+  ]
+ },
+ "score_check": {
+  "scoring_version": "scoring_v1",
+  "cases": 12,
+  "mismatches": [],
+  "ok": true
+ },
+ "stored_score_check": {
+  "checked": 150,
+  "mismatches": [],
+  "ok": true
+ },
+ "integrity_problems": []
+}
