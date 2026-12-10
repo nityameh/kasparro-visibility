@@ -20,3 +20,6 @@ data/
 provenance/
 *.jsonl
 !eval/**/*.jsonl
+
+# Recorded model outputs contain quotes from the supplied answers: keep out of Git until reviewed
+replay/
