@@ -1,0 +1,22 @@
+# Secrets and local config
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases and private run outputs (assignment: keep private outputs out of Git)
+*.db
+*.db-wal
+*.db-shm
+var/
+
+# Supplied pack data must never enter Git history (pack lives outside this repo,
+# these patterns are a safety net in case it is copied in by mistake)
+Kasparro_AI_Engineer_Experienced/
+data/
+provenance/
+*.jsonl
+!eval/**/*.jsonl
