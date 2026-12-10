@@ -114,12 +114,12 @@ def build(conn, content: dict) -> tuple[list[dict], list[dict]]:
         "id": "D2", "kind": "loss",
         "title": "Engines confuse Kasparro with Kaspr, a different company",
         "recorded_pattern": (
-            f"{br['wrong_entity_lookalike']} of {br['denominator_for_rates']} branded answers name a look-alike (mostly Kaspr, a contact-data tool owned by Cognism). "
+            f"{br['wrong_entity_lookalike']} of {br['denominator_for_rates']} branded answers name a look-alike (mostly Kaspr, which the answers themselves describe as a LinkedIn contact-data tool backed by Cognism). "
             f"Gemini answered {gem['denominator_for_rates'] - gem['present']} of {gem['denominator_for_rates']} branded prompts entirely about Kaspr "
             f"(Kasparro never named; prompts 014, 022 and 025), and in other answers the engines mix the two. These Kaspr answers are not counted "
             f"as Kasparro visibility."),
         "possible_explanation": (
-            "HYPOTHESIS: the names differ by one letter and Kaspr has a far larger web footprint, so retrieval and the model default to the established "
+            "HYPOTHESIS: the names differ by one letter and Kaspr appears to be the longer-established entity, so retrieval and the model default to the established "
             "entity. The supplied archive of Kasparro's homepage structured data lists name, url, description and founding year but no sameAs or "
             "alternateName links, which would be one place a disambiguating signal could live. Whether that matters is not shown here."),
         "test_to_confirm": (
