@@ -44,11 +44,12 @@ def test_init_creates_core_tables_and_is_idempotent(tmp_path):
     c = connect(tmp_path / "a.db")
     first = init_db(c)
     second = init_db(c)
-    assert first == ["001_core.sql"]
+    assert first == ["001_core.sql", "002_reports.sql"]
     assert second == []  # nothing re-applied
     tables = {r["name"] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"datasets", "prompts", "responses", "citations", "analysis_runs", "analysis_jobs",
-            "response_results", "model_calls", "import_errors", "prompt_categories"} <= tables
+            "response_results", "model_calls", "import_errors", "prompt_categories",
+            "reports", "report_versions", "review_events"} <= tables
 
 
 def test_pragmas(conn):

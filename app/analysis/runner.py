@@ -28,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 from app.db.connection import connect, transaction
+from app.timeutil import iso, utcnow
 
 from .pipeline import AnalysisConfig, Outcome, analyse_one
 from .providers.base import LLMProvider
@@ -36,13 +37,7 @@ MAX_CLAIMS = 3
 LEASE_SECONDS = 600
 
 
-def _now() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-def iso(dt: datetime) -> str:
-    """Fixed-width UTC timestamp so string comparison equals time comparison."""
-    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+_now = utcnow
 
 
 # ---------------------------------------------------------------------------

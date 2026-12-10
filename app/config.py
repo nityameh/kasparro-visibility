@@ -36,6 +36,7 @@ class Settings:
     llm_max_retries: int
     llm_max_output_tokens: int
     review_expiry_hours: float
+    approval_validity_hours: float
     replay_path: str
     skip_model_when_absent: bool
 
@@ -54,6 +55,7 @@ def load_settings(env_file: str | Path = ".env") -> Settings:
         llm_max_retries=int(env.get("LLM_MAX_RETRIES", "2")),
         llm_max_output_tokens=int(env.get("LLM_MAX_OUTPUT_TOKENS", "500")),
         review_expiry_hours=float(env.get("REVIEW_EXPIRY_HOURS", "72")),
+        approval_validity_hours=float(env.get("APPROVAL_VALIDITY_HOURS", "168")),
         replay_path=env.get("REPLAY_PATH", "replay/recordings.jsonl"),
         skip_model_when_absent=env.get("SKIP_MODEL_WHEN_ABSENT", "true").strip().lower() in ("1", "true", "yes"),
     )

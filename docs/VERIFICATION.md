@@ -60,6 +60,35 @@ are kept distinct from model-quality evaluation (see `eval/`). Newest sections a
 Own-domain (kasparro.com) citation present: 14 of 75 branded responses, 0 of 75 unbranded. Negative framing (stub heuristic, unverified): 8 of 75 branded.
 These label splits for mentioned vs recommended come from a deliberately naive keyword baseline and are **not** quality-verified; the absent/present split is exact (text rule).
 
+## Phase 2 results: report versions, review, expiry, export gate (2026-12-10)
+
+Tests: **144 passed** (112 before; 32 new in `tests/test_review.py`; `test_db.py` updated for the second migration).
+
+What the 32 tests cover: permissions (spoofed role/actor ignored, reviewer-only decisions, analyst-only edits, self-review refused);
+evidence integrity (excerpt must appear in the cited response, remedies must cite existing diagnostics, computed sections not
+editable); stale edits (428 / 412, first writer wins, no-op edit does not bump the revision); freeze and immutability (SQL triggers
+refuse mutation, illegal transitions and deletes); repeated and concurrent decisions (exactly one wins, one decision event);
+export gate (unapproved, rejected, withdrawn, stale latest, explicit older approved version marked `superseded`); review expiry
+(never auto-approved, exact boundary, reopen-and-resubmit recovery); approval expiry; restart persistence of pending reviews and
+approvals with expiry still enforced; concurrent edit and concurrent submit; audit trail and bounded listings.
+
+Mutation check: removed the status/expiry guard from the decision update in `app/review/service.py` -> **7 tests failed**
+(including the concurrent-decision test); restored -> 32 pass. So those tests do detect the defect they claim to.
+
+Real-HTTP smoke test (uvicorn, stub mode, full 150-response dataset): create 201 (ETag `"v1-r0"`, 12 aggregate cells) -> PATCH without
+If-Match 428 -> PATCH 200 (`"v1-r1"`) -> stale PATCH 412 -> export before review `not_approved` -> submit -> analyst decision 403 ->
+reviewer approve -> repeated decision `not_pending` -> export 200 (`superseded: false`) -> edit after approval creates draft v2 ->
+export of latest `stale`, export `?version=1` returns `superseded: true` -> events
+`created, edited, submitted, approved, exported, draft_created, exported`.
+
+Mistakes made while building this phase (recorded, not hidden):
+- A test expected export error `not_approved` where the designed and correct code is `stale` (v1 approved, v2 pending). The test
+  was wrong, the code was right; the test was fixed.
+- `test_db` asserted exactly one migration; updated to the two migration files and the new table list.
+
+Known limits (not fixed, by design): expiry uses the server clock (clock skew between replicas is out of scope for single-node
+SQLite); an approved version's content hash is stored but exports are not signed.
+
 ## Live run of mention-bearing answers (started 2026-12-10)
 
 Change made first: `skip_model_when_absent` (default true). When text rules find no literal mention, `absent` is exact, so

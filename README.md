@@ -4,8 +4,8 @@ Backend that turns 50 prompts and 150 saved AI answers (ChatGPT, Gemini, Google 
 into transparent visibility scores, evidence-backed diagnostics and prioritised remedies,
 with a human review gate that controls export.
 
-> **Status: Phase 1 complete** (ingest, analysis engine, resumable runner, API for datasets/analyses).
-> Phase 2 (reports, review, expiry, export gate) and Phase 3 (evaluation, findings) are not built yet.
+> **Status: Phases 1-2 complete** (ingest, analysis engine, resumable runner, reports, review, expiry, export gate).
+> Phase 3 (evaluation harness, diagnostics/remedies content, decision note) is not built yet.
 > See `docs/VERIFICATION.md` for test results and unexpected findings.
 
 ## Setup (Windows PowerShell; Python 3.11+)
@@ -24,7 +24,7 @@ The database is created and migrated automatically on start (`DATABASE_PATH`, de
 ```powershell
 .venv\Scripts\python -m uvicorn app.main:create_app --factory --reload
 # interactive API docs: http://127.0.0.1:8000/docs      health: http://127.0.0.1:8000/health
-.venv\Scripts\python -m pytest -q                       # software tests (109), no model needed
+.venv\Scripts\python -m pytest -q                       # software tests (144), no model needed
 ```
 
 ## Model modes (`LLM_MODE` in `.env`, or `"mode"` per analysis request)
@@ -40,7 +40,7 @@ Switch to the real model: `ollama pull qwen2.5:7b`, set `LLM_MODE=live_local`, r
 roughly 4-5 hours. Plan for subsets (see decision note). Every result and trace is labelled with its execution mode.
 `live_hosted` is deliberately not wired: it needs access approved by the hiring team.
 
-## Example requests (analyse; review steps arrive in Phase 2)
+## Example requests: analyse
 
 Tokens are the values in `.env`. Roles come from server config only; a role in a header or body is ignored.
 
@@ -69,6 +69,53 @@ Invoke-RestMethod -Method Post -Uri "$B/analyses/$($an.analysis_id)/retry" -Head
 
 curl equivalent: `curl -X POST -H "Authorization: Bearer <ANALYST_TOKEN>" http://127.0.0.1:8000/datasets`
 
+## Example requests: edit > submit > approve/reject > export
+
+```powershell
+$A = @{ Authorization = "Bearer <ANALYST_TOKEN>" };  $R = @{ Authorization = "Bearer <REVIEWER_TOKEN>" }
+$id = $an.analysis_id            # a COMPLETED analysis (status = completed)
+
+# 1. Create a report (draft v1; computed aggregates filled in). request_id makes the call idempotent.
+$rep = Invoke-WebRequest -Method Post -Uri "$B/reports" -Headers $A -ContentType application/json `
+       -Body (@{ analysis_id = $id; request_id = "run-1" } | ConvertTo-Json)
+$rid = ($rep.Content | ConvertFrom-Json).report_id;  $etag = $rep.Headers["ETag"]      # e.g. "v1-r0"
+
+# 2. Edit (analyst). If-Match is mandatory; evidence must be a verbatim excerpt of the cited response.
+$body = @{ summary = "..."; diagnostics = @(@{ id="D1"; kind="loss"; title="..."; recorded_pattern="..."
+           possible_explanation="..."; test_to_confirm="..."
+           evidence = @(@{ response_id="<response_id>"; excerpt="<exact text from that answer>" }) })
+           remedies = @(@{ id="R1"; priority=1; problem="..."; supporting_diagnostics=@("D1"); action="..."
+           expected_benefit="..."; effort="low"; uncertainty="..."; validation_step="..." }) } | ConvertTo-Json -Depth 8
+$e = Invoke-WebRequest -Method Patch -Uri "$B/reports/$rid" -Headers ($A + @{ "If-Match" = $etag }) -ContentType application/json -Body $body
+$etag = $e.Headers["ETag"]
+
+# 3. Submit (freezes this version for review)
+Invoke-RestMethod -Method Post -Uri "$B/reports/$rid/submit" -Headers ($A + @{ "If-Match" = $etag })
+
+# 4. Review (reviewer): approve or reject ONE explicit version, with a comment
+Invoke-RestMethod -Method Post -Uri "$B/reports/$rid/decision" -Headers $R -ContentType application/json `
+  -Body (@{ version = 1; decision = "approve"; comment = "evidence matches the cited responses" } | ConvertTo-Json)
+
+# 5. Export (refused unless approved, unexpired, and the requested version). Older approved versions: ?version=N
+Invoke-RestMethod -Uri "$B/reports/$rid/export" -Headers $A
+Invoke-RestMethod -Uri "$B/reports/$rid/events" -Headers $A        # audit trail
+```
+
+## Review rules (enforced server-side; the API reference is at `/docs`)
+
+| Rule | Behaviour |
+|---|---|
+| Roles | analyst: create/edit/submit. reviewer: decide only. Both: read/export. Role comes from the token mapping in server config; a role/actor in a header, query or body is ignored or rejected. Identical tokens refuse to start; an unset token cannot authenticate. |
+| Freeze | Submitting freezes the version. The database itself (triggers) refuses to change a submitted/approved/rejected version, to skip states, or to delete versions or audit events. |
+| Edit after submit/approve | Never mutates the frozen version: creates the next draft (`v+1`). Editing a *submitted* version **withdraws** it (a reviewer must not approve superseded content). An *approved* version keeps its approval, for that exact version only. `PATCH {}` on a frozen version simply reopens it as a new draft. |
+| Conflicting edits | Optimistic concurrency: send the ETag you read (`If-Match: "v1-r0"`). Stale -> `412` with the current ETag; missing -> `428`. **First writer wins; no auto-merge.** Re-read and re-apply. |
+| Decisions | Name an explicit version. One conditional update: only a pending, unexpired submission can be decided, and only once. A repeated or concurrent second decision gets `409 not_pending`. A comment is required. The submitter cannot decide their own submission. |
+| Review expiry | A submission undecided after `REVIEW_EXPIRY_HOURS` (default 72) is **expired**: decisions are refused (`409 review_expired`) and it is **never auto-approved**. The analyst reopens and resubmits. |
+| Approval validity | An approval authorises export for `APPROVAL_VALIDITY_HOURS` (default 168). After that, export is refused (`409 approval_expired`) until re-reviewed. |
+| Export | Latest version must be approved and unexpired. If the latest is a newer draft/pending/rejected, export of the latest is refused as `stale` and lists the older approved versions; an older approved version is exportable only with an explicit `?version=N` and is marked `superseded: true`. |
+| Restart | State and deadlines are stored timestamps compared with the server clock, so pending reviews, approvals and expiry all survive a restart. |
+| Evidence integrity | Every diagnostic must cite response IDs in the analysed dataset with an excerpt that appears in that response; every remedy must cite existing diagnostics. Checked on edit and again at submit. Computed sections (coverage, aggregates) cannot be edited. |
+
 ## How it is put together
 
 ```
@@ -76,7 +123,9 @@ app/api        auth (token -> role from config), structured errors, routes
 app/ingest     validation + content-hash idempotent import, partial-failure reporting
 app/analysis   rules (mentions), providers (ollama/replay/stub/fault), structured call + retry,
                verifier, scoring_v1, per-response pipeline, resumable runner, background executor
-app/db         SQLite schema (migrations/001_core.sql), connection + BEGIN IMMEDIATE transactions
+app/report     report content schema (computed vs editable parts) + deterministic aggregates
+app/review     version/review state machine, expiry, export gate (no HTTP code)
+app/db         SQLite schema (migrations 001 core, 002 reports/review), connection + BEGIN IMMEDIATE transactions
 tests/         software tests with scripted providers (mechanics, not model quality)
 scripts/       live_sample.py - smoke-test the real model on a tiny fixed sample
 docs/          TIMELOG.md, VERIFICATION.md (results + unexpected findings)
