@@ -1,0 +1,89 @@
+"""Per-response analysis: rules -> model -> verifier -> score. No database access here.
+
+analyse_one never raises for a bad record: it returns status ok | failed | skipped with a reason,
+so one bad response cannot erase the others. A failed analysis carries no score.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+
+from .extraction import build_request
+from .providers.base import LLMProvider
+from .rules import own_domain_cited
+from .schema import PROMPT_VERSION
+from .scoring import SCORING_VERSION, ScoreInputs, compute_score
+from .structured import Attempt, run_structured
+from .verify import VERIFIER_VERSION, VerificationFailure, verify
+
+MODEL_PARAMS = {"temperature": 0, "num_ctx": 8192}
+
+
+@dataclass(frozen=True)
+class AnalysisConfig:
+    """Everything that changes what a result means. Hash = identity for reuse vs recompute.
+
+    Operational knobs (timeout, retry count) are deliberately excluded: they change how hard we
+    try, not what a successful result is.
+    """
+    execution_mode: str
+    model: str | None
+    prompt_version: str = PROMPT_VERSION
+    scoring_version: str = SCORING_VERSION
+    verifier_version: str = VERIFIER_VERSION
+
+    def as_dict(self) -> dict:
+        return {"execution_mode": self.execution_mode, "model": self.model, "prompt_version": self.prompt_version,
+                "scoring_version": self.scoring_version, "verifier_version": self.verifier_version,
+                "model_params": MODEL_PARAMS}
+
+    def hash(self) -> str:
+        canon = json.dumps(self.as_dict(), sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(canon.encode()).hexdigest()[:32]
+
+
+@dataclass
+class Outcome:
+    result: dict
+    attempts: list[Attempt]
+
+
+def _failed(cfg, status: str, reason: str, attempts: list[Attempt], model: str | None) -> Outcome:
+    latency = sum(a.latency_ms or 0 for a in attempts)
+    return Outcome({"status": status, "execution_mode": cfg.execution_mode, "model": model or cfg.model,
+                    "prompt_version": cfg.prompt_version, "scoring_version": cfg.scoring_version,
+                    "failure_reason": reason, "score": None, "latency_ms": latency}, attempts)
+
+
+def analyse_one(response: dict, question: str, citations: list[dict], provider: LLMProvider, cfg: AnalysisConfig,
+                *, max_retries: int, timeout_s: float, max_output_tokens: int, sleep=None) -> Outcome:
+    try:
+        if response["capture_status"] != "captured":
+            return _failed(cfg, "skipped", f"capture_status is {response['capture_status']!r}, not 'captured'", [], None)
+        answer = response["answer_text"]
+        req = build_request(answer, question, max_output_tokens=max_output_tokens, timeout_s=timeout_s)
+        kw = {"sleep": sleep} if sleep else {}
+        sr = run_structured(provider, req, max_retries, **kw)
+        if not sr.ok:
+            return _failed(cfg, "failed", sr.failure_reason or "model step failed", sr.attempts, sr.model)
+        try:
+            v = verify(answer, sr.value)
+        except VerificationFailure as exc:
+            return _failed(cfg, "failed", f"verifier: {exc}", sr.attempts, sr.model)
+        cited = own_domain_cited(citations)
+        sc = compute_score(ScoreInputs(v.kasparro_status, v.negative, v.recommendation_rank, cited))
+        flags = list(v.flags)
+        if sc["coverage"] < 1:
+            flags.append("score_partial_coverage")
+        return Outcome({
+            "status": "ok", "execution_mode": cfg.execution_mode, "model": sr.model or cfg.model,
+            "prompt_version": cfg.prompt_version, "scoring_version": cfg.scoring_version,
+            "kasparro_status": v.kasparro_status, "negative": int(v.negative),
+            "recommendation_rank": v.recommendation_rank, "competitors": v.competitors,
+            "own_domain_cited": int(cited), "components": sc["components"], "score": sc["score"],
+            "score_coverage": sc["coverage"], "flags": flags, "evidence": v.evidence, "failure_reason": None,
+            "latency_ms": sum(a.latency_ms or 0 for a in sr.attempts),
+        }, sr.attempts)
+    except Exception as exc:  # noqa: BLE001 - isolate one bad record from the rest of the run
+        return _failed(cfg, "failed", f"unexpected error: {type(exc).__name__}: {str(exc)[:200]}", [], None)
