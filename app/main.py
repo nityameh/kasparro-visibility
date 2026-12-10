@@ -36,9 +36,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             conn.close()
         for r in resumable:
-            c = json.loads(r["config_json"])
-            app.state.executor.submit(r["analysis_id"], AnalysisConfig(
-                c["execution_mode"], c["model"], c["prompt_version"], c["scoring_version"], c["verifier_version"]))
+            app.state.executor.submit(r["analysis_id"], AnalysisConfig.from_dict(json.loads(r["config_json"])))
         log.info("startup: released %d orphaned job(s), resumed %d run(s)", released, len(resumable))
         yield
         app.state.executor.shutdown()

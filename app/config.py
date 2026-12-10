@@ -37,6 +37,7 @@ class Settings:
     llm_max_output_tokens: int
     review_expiry_hours: float
     replay_path: str
+    skip_model_when_absent: bool
 
 
 def load_settings(env_file: str | Path = ".env") -> Settings:
@@ -49,9 +50,10 @@ def load_settings(env_file: str | Path = ".env") -> Settings:
         llm_mode=env.get("LLM_MODE", "replay"),
         ollama_url=env.get("OLLAMA_URL", "http://localhost:11434"),
         ollama_model=env.get("OLLAMA_MODEL", "qwen2.5:7b"),
-        llm_timeout_s=float(env.get("LLM_TIMEOUT_S", "120")),
+        llm_timeout_s=float(env.get("LLM_TIMEOUT_S", "420")),
         llm_max_retries=int(env.get("LLM_MAX_RETRIES", "2")),
-        llm_max_output_tokens=int(env.get("LLM_MAX_OUTPUT_TOKENS", "600")),
+        llm_max_output_tokens=int(env.get("LLM_MAX_OUTPUT_TOKENS", "500")),
         review_expiry_hours=float(env.get("REVIEW_EXPIRY_HOURS", "72")),
         replay_path=env.get("REPLAY_PATH", "replay/recordings.jsonl"),
+        skip_model_when_absent=env.get("SKIP_MODEL_WHEN_ABSENT", "true").strip().lower() in ("1", "true", "yes"),
     )

@@ -161,9 +161,12 @@ def test_replay_mode_without_recordings_fails_visibly_not_silently(client):
     r = client.post("/analyses", json={"dataset_id": ds, "mode": "replay"}, headers=A)
     wait(client)
     st = client.get(f"/analyses/{r.json()['analysis_id']}", headers=A).json()
-    assert st["counts"]["failed"] == 3 and st["counts"]["successful"] == 0 and st["status"] == "completed"
+    # 2 answers mention Kasparro and need a model (no recording -> failed); 1 has no mention and is decided by rules
+    assert st["counts"]["failed"] == 2 and st["counts"]["successful"] == 1 and st["status"] == "completed"
     items = client.get(f"/analyses/{st['analysis_id']}/results?status=failed", headers=A).json()["items"]
-    assert all(i["score"] is None and "no recording" in i["failure_reason"] for i in items)
+    assert len(items) == 2 and all(i["score"] is None and "no recording" in i["failure_reason"] for i in items)
+    ok = client.get(f"/analyses/{st['analysis_id']}/results?status=ok", headers=A).json()["items"]
+    assert ok[0]["kasparro_status"] == "absent" and "absent_decided_by_rules_no_model_call" in ok[0]["flags"]
 
 
 def test_retry_endpoint_requeues_only_failures(client, tmp_path):
@@ -171,10 +174,10 @@ def test_retry_endpoint_requeues_only_failures(client, tmp_path):
     aid = client.post("/analyses", json={"dataset_id": ds, "mode": "replay"}, headers=A).json()["analysis_id"]
     wait(client)
     r = client.post(f"/analyses/{aid}/retry", headers=A)
-    assert r.status_code == 202 and r.json()["requeued"] == 3
+    assert r.status_code == 202 and r.json()["requeued"] == 2
     wait(client)
     assert client.post(f"/analyses/{aid}/retry", headers=R).status_code == 403
-    assert client.post(f"/analyses/{aid}/retry", headers=A).json()["requeued"] == 3   # still failing -> re-queued again
+    assert client.post(f"/analyses/{aid}/retry", headers=A).json()["requeued"] == 2   # still failing -> re-queued again
 
 
 def test_restart_resumes_unfinished_analysis(tmp_path):

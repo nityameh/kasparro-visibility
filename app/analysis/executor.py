@@ -36,7 +36,8 @@ class AnalysisExecutor:
 
     def config_for(self, mode: str) -> tuple[AnalysisConfig, object]:
         provider = self.provider_for(mode, None)
-        return AnalysisConfig(execution_mode=mode, model=provider.model), provider
+        return AnalysisConfig(execution_mode=mode, model=provider.model,
+                              skip_model_when_absent=self.settings.skip_model_when_absent), provider
 
     def submit(self, analysis_id: str, cfg: AnalysisConfig) -> bool:
         """Queue a run unless it is already queued/running. Returns True if newly submitted."""

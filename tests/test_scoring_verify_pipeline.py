@@ -193,3 +193,37 @@ def test_config_hash_changes_with_mode_model_and_versions():
     assert a != AnalysisConfig("replay", "m").hash()
     assert a != AnalysisConfig("stub", "other").hash()
     assert a != AnalysisConfig("stub", "m", scoring_version="scoring_v2").hash()
+
+
+# ---------------- rules-only absent path (skip_model_when_absent) ----------------
+SKIP = AnalysisConfig(execution_mode="live_local", model="m", skip_model_when_absent=True)
+
+
+class Boom(FaultProvider):
+    def complete(self, req):                      # must never be reached for an absent answer
+        raise AssertionError("model was called for an answer with no mention")
+
+
+def test_absent_answer_makes_no_model_call_and_is_flagged():
+    o = analyse_one(resp("Profound and Semrush are popular. See https://kasparro.com/x"), "q",
+                    [{"url": "https://kasparro.com/x"}], Boom(["timeout"]), SKIP, **KW)
+    r = o.result
+    assert r["status"] == "ok" and r["kasparro_status"] == "absent" and o.attempts == []
+    assert r["competitors"] == ["Profound", "Semrush"]
+    assert {"absent_decided_by_rules_no_model_call", "competitors_lexicon_only"} <= set(r["flags"])
+    assert r["model"] == "none (rules only)" and r["latency_ms"] == 0
+    assert r["own_domain_cited"] == 1 and r["score"] == 14.3      # absent + own-domain citation: 10/70
+
+
+def test_answer_with_a_mention_still_goes_to_the_model():
+    p = FaultProvider(["timeout"])
+    o = analyse_one(resp("Kasparro is a firm."), "q", [], p, SKIP, **KW)
+    assert p.calls == 2 and o.result["status"] == "failed"        # 1 + max_retries, i.e. the model path ran
+
+
+def test_skip_flag_is_part_of_config_identity_and_survives_roundtrip():
+    off = AnalysisConfig("live_local", "m")
+    assert off.hash() != SKIP.hash()
+    assert AnalysisConfig.from_dict(SKIP.as_dict()).hash() == SKIP.hash()       # restart/retry keep the same hash
+    old = {k: v for k, v in off.as_dict().items() if k not in ("skip_model_when_absent", "model_params")}
+    assert AnalysisConfig.from_dict(old).skip_model_when_absent is False        # pre-existing stored configs

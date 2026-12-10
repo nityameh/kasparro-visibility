@@ -150,8 +150,7 @@ def retry_analysis(analysis_id: str, request: Request, who: Identity = Depends(r
         st = analysis_status(conn, analysis_id)
         cfg_d = st["config"]
     from app.analysis.pipeline import AnalysisConfig
-    cfg = AnalysisConfig(cfg_d["execution_mode"], cfg_d["model"], cfg_d["prompt_version"],
-                         cfg_d["scoring_version"], cfg_d["verifier_version"])
+    cfg = AnalysisConfig.from_dict(cfg_d)
     if n:
         _submit(request, analysis_id, cfg)
     st["requeued"] = n
