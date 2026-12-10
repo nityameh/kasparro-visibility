@@ -3,7 +3,7 @@
 No model involved. Every rate states its denominator; failed analyses are counted as failures and are
 never folded into a rate as zeros. 'branded' = the PROMPT names Kasparro (inclusion there is expected, so
 it must be read separately from unbranded discovery prompts).
-Category scheme version: category_v0 (branded flag only; intent categories arrive with the evaluation work).
+Category scheme: category_v1 (branded flag x hand-assigned intent), see categories.py.
 """
 from __future__ import annotations
 
@@ -11,7 +11,9 @@ import json
 import sqlite3
 from collections import defaultdict
 
-CATEGORY_VERSION = "category_v0_branded_flag"
+from .categories import CATEGORY_VERSION, intent_of, is_branded, load as load_categories
+
+LOW_N = 5      # cells with fewer successful analyses are flagged: indicative only
 ENGINES = ("aimode", "chatgpt", "gemini")
 
 
@@ -40,6 +42,7 @@ def _cell(rows: list[dict], n_eligible: int) -> dict:
         "decided_by_rules_without_model": sum(1 for f in flags if "absent_decided_by_rules_no_model_call" in f),
         "mean_score": round(sum(scores) / n_ok, 1) if n_ok else None,
         "mean_score_coverage": round(sum(r["score_coverage"] for r in ok) / n_ok, 2) if n_ok else None,
+        "low_n": n_ok < LOW_N,
     }
 
 
@@ -49,7 +52,7 @@ def build_content(conn: sqlite3.Connection, analysis_id: str, title: str) -> dic
     cfg = json.loads(run["config_json"])
     rows = [dict(r) for r in conn.execute(
         "SELECT s.engine, s.prompt_id, r.status, r.kasparro_status, r.negative, r.own_domain_cited, r.score, "
-        "r.score_coverage, r.flags_json, instr(lower(p.text), 'kasparro') > 0 AS branded "
+        "r.score_coverage, r.flags_json, p.text AS prompt_text "
         "FROM response_results r JOIN responses s ON s.dataset_id=r.dataset_id AND s.response_id=r.response_id "
         "JOIN prompts p ON p.dataset_id=s.dataset_id AND p.prompt_id=s.prompt_id "
         "WHERE r.dataset_id=? AND r.config_hash=?", (run["dataset_id"], run["config_hash"]))]
@@ -59,11 +62,11 @@ def build_content(conn: sqlite3.Connection, analysis_id: str, title: str) -> dic
 
     by: dict[tuple, list[dict]] = defaultdict(list)
     for r in rows:
-        grp = "branded" if r["branded"] else "unbranded"
-        by[(r["engine"], grp)].append(r)
-        by[(r["engine"], "all")].append(r)
-        by[("all", grp)].append(r)
-        by[("all", "all")].append(r)
+        grp = "branded" if is_branded(r.pop("prompt_text")) else "unbranded"
+        intent = "intent:" + intent_of(r["prompt_id"])
+        for eng in (r["engine"], "all"):
+            for g in (grp, "all", intent):
+                by[(eng, g)].append(r)
 
     cells = {}
     for (eng, grp), rs in sorted(by.items()):
@@ -97,7 +100,10 @@ def build_content(conn: sqlite3.Connection, analysis_id: str, title: str) -> dic
         },
         "aggregates": {
             "definitions": ("rates use successful analyses as denominator; failed/skipped are counted separately and "
-                            "are never scored as zero; 'branded' = prompt names Kasparro"),
+                            "are never scored as zero; 'branded' = prompt names Kasparro; 'intent:*' = category_v1 "
+                            "hand-assigned intent; cells with fewer than 5 successful analyses carry low_n=true"),
+            "intents": {k: {"definition": v, "prompts": sum(1 for a in load_categories()["assignments"].values() if a == k)}
+                        for k, v in load_categories()["intents"].items()},
             "cells": cells,
         },
         "diagnostics": [],

@@ -32,7 +32,9 @@ from pydantic import ValidationError
 
 from app.analysis.rules import locate_quote
 from app.db.connection import transaction
+from app.report import categories
 from app.report.builder import build_content
+from app.report.claims import check_claims
 from app.report.schema import ReportContent, ReportPatch, canonical, content_hash
 from app.timeutil import iso
 
@@ -117,6 +119,9 @@ def validate_content(conn, dataset_id: str, content: dict) -> ReportContent:
                 problems.append({"field": path, "problem": "excerpt does not appear in the cited response"})
     if problems:
         raise ReviewError("invalid", "unsupported_evidence", "evidence does not match the cited responses", problems)
+    claim_problems = check_claims(model.model_dump())
+    if claim_problems:
+        raise ReviewError("invalid", "unsupported_claim", "a stated number does not match the computed results", claim_problems)
     return model
 
 
@@ -135,6 +140,7 @@ def create_report(conn, analysis_id: str, title: str, actor: str, request_id: st
             raise ReviewError("conflict", "analysis_not_complete",
                               f"analysis is {run['status']}; a report needs a completed analysis")
         content = build_content(conn, analysis_id, title)
+        categories.persist(conn, run["dataset_id"], ts)
         rid = str(uuid.uuid4())
         conn.execute("INSERT INTO reports (report_id,analysis_id,dataset_id,title,request_id,created_by,created_at,"
                      "current_version) VALUES (?,?,?,?,?,?,?,1)",

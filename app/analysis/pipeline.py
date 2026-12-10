@@ -10,14 +10,14 @@ import json
 import re
 from dataclasses import dataclass
 
-from .extraction import build_request
+from .extraction import build_repair_request, build_request
 from .providers.base import LLMProvider
 from .providers.stub import COMPETITOR_LEXICON
 from .rules import body_end, find_lookalikes, find_mentions, own_domain_cited
 from .schema import PROMPT_VERSION
 from .scoring import SCORING_VERSION, ScoreInputs, compute_score
 from .structured import Attempt, run_structured
-from .verify import VERIFIER_VERSION, VerificationFailure, verify
+from .verify import VERIFIER_VERSION, PresenceContradiction, VerificationFailure, verify
 
 MODEL_PARAMS = {"temperature": 0, "num_ctx": 8192}
 
@@ -81,13 +81,29 @@ def analyse_one(response: dict, question: str, citations: list[dict], provider: 
         sr = run_structured(provider, req, max_retries, **kw)
         if not sr.ok:
             return _failed(cfg, "failed", sr.failure_reason or "model step failed", sr.attempts, sr.model)
+        attempts = list(sr.attempts)
+        repaired = False
         try:
-            v = verify(answer, sr.value)
+            try:
+                v = verify(answer, sr.value)
+            except PresenceContradiction:
+                # the text proves the model wrong: ask once more with the contradiction spelled out
+                sr2 = run_structured(provider, build_repair_request(req, sr.value.kasparro_status), max_retries, **kw)
+                base = len(attempts)
+                attempts += [Attempt(base + a.attempt, a.outcome, a.error_detail, a.output_chars, a.latency_ms,
+                                     a.started_at) for a in sr2.attempts]
+                if not sr2.ok:
+                    return _failed(cfg, "failed", f"repair attempt failed: {sr2.failure_reason}", attempts, sr2.model)
+                sr, repaired = sr2, True
+                v = verify(answer, sr.value)
         except VerificationFailure as exc:
-            return _failed(cfg, "failed", f"verifier: {exc}", sr.attempts, sr.model)
+            suffix = " (after one corrective re-ask)" if repaired else ""
+            return _failed(cfg, "failed", f"verifier: {exc}{suffix}", attempts, sr.model)
         cited = own_domain_cited(citations)
         sc = compute_score(ScoreInputs(v.kasparro_status, v.negative, v.recommendation_rank, cited))
         flags = list(v.flags)
+        if repaired:
+            flags.append("repaired_after_presence_contradiction")
         if sc["coverage"] < 1:
             flags.append("score_partial_coverage")
         return Outcome({
@@ -97,8 +113,8 @@ def analyse_one(response: dict, question: str, citations: list[dict], provider: 
             "recommendation_rank": v.recommendation_rank, "competitors": v.competitors,
             "own_domain_cited": int(cited), "components": sc["components"], "score": sc["score"],
             "score_coverage": sc["coverage"], "flags": flags, "evidence": v.evidence, "failure_reason": None,
-            "latency_ms": sum(a.latency_ms or 0 for a in sr.attempts),
-        }, sr.attempts)
+            "latency_ms": sum(a.latency_ms or 0 for a in attempts),
+        }, attempts)
     except Exception as exc:  # noqa: BLE001 - isolate one bad record from the rest of the run
         return _failed(cfg, "failed", f"unexpected error: {type(exc).__name__}: {str(exc)[:200]}", [], None)
 

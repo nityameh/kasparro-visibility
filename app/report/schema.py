@@ -31,6 +31,18 @@ class EvidenceRef(_Strict):
     note: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)]] = None
 
 
+CLAIM_MEASURES = ("present", "absent", "recommended", "negative", "own_domain_cited", "lookalike_named")
+
+
+class Claim(_Strict):
+    """A number a diagnostic relies on. Checked against the computed aggregates, never trusted as typed."""
+    engine: Literal["all", "aimode", "chatgpt", "gemini"]
+    scope: Annotated[str, StringConstraints(pattern=r"^(all|branded|unbranded|intent:[a-z_]+)$")]
+    measure: Literal["present", "absent", "recommended", "negative", "own_domain_cited", "lookalike_named"]
+    numerator: int = Field(ge=0)
+    denominator: int = Field(ge=1)
+
+
 class Diagnostic(_Strict):
     id: str = Field(pattern=r"^D\d{1,2}$")
     kind: Literal["win", "loss", "mixed"]
@@ -39,6 +51,7 @@ class Diagnostic(_Strict):
     possible_explanation: Text       # hypothesis, labelled as such
     test_to_confirm: Text            # evidence that would test the hypothesis
     evidence: list[EvidenceRef] = Field(min_length=1, max_length=10)
+    claims: list[Claim] = Field(default_factory=list, max_length=8)   # machine-checkable numbers behind recorded_pattern
 
 
 class Remedy(_Strict):

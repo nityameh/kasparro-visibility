@@ -1,0 +1,162 @@
+{
+ "scoring_version": "scoring_v1",
+ "how_derived": "Expected values were computed by hand from the weights (mention 25, recommendation 35, position 15, no_negative_framing 15, own_domain_cited 10; position = max(0, 1-0.2*(rank-1)); unobservable components excluded, score rescaled over observable weight) BEFORE running the grader. Rounded to 1 decimal.",
+ "cases": [
+  {
+   "id": "S01",
+   "description": "S01 absent, no citation",
+   "inputs": {
+    "status": "absent",
+    "negative": false,
+    "rank": null,
+    "own": false
+   },
+   "expected_score": 0.0,
+   "expected_coverage": 0.7,
+   "hand_calculation": "observable 25+35+10=70, earned 0 -> 0/70"
+  },
+  {
+   "id": "S02",
+   "description": "S02 absent, own-domain cited",
+   "inputs": {
+    "status": "absent",
+    "negative": false,
+    "rank": null,
+    "own": true
+   },
+   "expected_score": 14.3,
+   "expected_coverage": 0.7,
+   "hand_calculation": "observable 70, earned 10 -> 10/70 = 14.2857"
+  },
+  {
+   "id": "S03",
+   "description": "S03 mentioned, not negative",
+   "inputs": {
+    "status": "mentioned",
+    "negative": false,
+    "rank": null,
+    "own": false
+   },
+   "expected_score": 47.1,
+   "expected_coverage": 0.85,
+   "hand_calculation": "observable 25+35+15+10=85, earned 25 (mention)+15 (no negative) = 40 -> 40/85 = 47.0588"
+  },
+  {
+   "id": "S04",
+   "description": "S04 mentioned, negative",
+   "inputs": {
+    "status": "mentioned",
+    "negative": true,
+    "rank": null,
+    "own": false
+   },
+   "expected_score": 29.4,
+   "expected_coverage": 0.85,
+   "hand_calculation": "observable 85, earned 25 -> 29.4118"
+  },
+  {
+   "id": "S05",
+   "description": "S05 recommended, not negative",
+   "inputs": {
+    "status": "recommended",
+    "negative": false,
+    "rank": null,
+    "own": false
+   },
+   "expected_score": 88.2,
+   "expected_coverage": 0.85,
+   "hand_calculation": "observable 85, earned 25+35+15 = 75 -> 88.2353"
+  },
+  {
+   "id": "S06",
+   "description": "S06 recommended, rank 1, cited, not negative",
+   "inputs": {
+    "status": "recommended",
+    "negative": false,
+    "rank": 1,
+    "own": true
+   },
+   "expected_score": 100.0,
+   "expected_coverage": 1.0,
+   "hand_calculation": "observable 100, earned 25+35+15+15+10 = 100"
+  },
+  {
+   "id": "S07",
+   "description": "S07 recommended, negative, rank 3",
+   "inputs": {
+    "status": "recommended",
+    "negative": true,
+    "rank": 3,
+    "own": false
+   },
+   "expected_score": 69.0,
+   "expected_coverage": 1.0,
+   "hand_calculation": "observable 100, position 0.6*15=9, earned 25+35+9+0+0 = 69"
+  },
+  {
+   "id": "S08",
+   "description": "S08 mentioned, rank 6 (position floors at 0), cited",
+   "inputs": {
+    "status": "mentioned",
+    "negative": false,
+    "rank": 6,
+    "own": true
+   },
+   "expected_score": 50.0,
+   "expected_coverage": 1.0,
+   "hand_calculation": "observable 100, position max(0,1-0.2*5)=0, earned 25+0+0+15+10 = 50"
+  },
+  {
+   "id": "S09",
+   "description": "S09 recommended, rank 2",
+   "inputs": {
+    "status": "recommended",
+    "negative": false,
+    "rank": 2,
+    "own": false
+   },
+   "expected_score": 87.0,
+   "expected_coverage": 1.0,
+   "hand_calculation": "observable 100, position 0.8*15=12, earned 25+35+12+15+0 = 87"
+  },
+  {
+   "id": "S10",
+   "description": "S10 mentioned, negative, cited",
+   "inputs": {
+    "status": "mentioned",
+    "negative": true,
+    "rank": null,
+    "own": true
+   },
+   "expected_score": 41.2,
+   "expected_coverage": 0.85,
+   "hand_calculation": "observable 85, earned 25+0+10 = 35 -> 41.1765"
+  },
+  {
+   "id": "S11",
+   "description": "S11 recommended, negative, cited",
+   "inputs": {
+    "status": "recommended",
+    "negative": true,
+    "rank": null,
+    "own": true
+   },
+   "expected_score": 82.4,
+   "expected_coverage": 0.85,
+   "hand_calculation": "observable 85, earned 25+35+0+10 = 70 -> 82.3529"
+  },
+  {
+   "id": "S12",
+   "description": "S12 recommended, rank 8 (floor)",
+   "inputs": {
+    "status": "recommended",
+    "negative": false,
+    "rank": 8,
+    "own": false
+   },
+   "expected_score": 75.0,
+   "expected_coverage": 1.0,
+   "hand_calculation": "observable 100, position max(0,1-0.2*7)=0, earned 25+35+0+15 = 75"
+  }
+ ]
+}

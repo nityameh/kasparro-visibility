@@ -51,3 +51,24 @@ def build_request(answer_text: str, question: str, *, max_output_tokens: int, ti
     return LLMRequest(task="extract", system=SYSTEM_PROMPT, user=user, schema=EXTRACTION_JSON_SCHEMA, key=key,
                       payload={"answer_text": answer_text, "question": question},
                       max_output_tokens=max_output_tokens, timeout_s=timeout_s)
+
+
+def build_repair_request(original: LLMRequest, previous_status: str) -> LLMRequest:
+    """One corrective re-ask after the verifier proved the model contradicted the text.
+
+    Same system prompt, schema and answer; only a correction is appended, and the key is derived from
+    the original so recordings of the first call and the repair never collide.
+    """
+    answer = original.payload["answer_text"]
+    passages = "\n".join(f"- {m.sentence[:300]}" for m in find_mentions(answer)[:3])
+    note = (
+        f"\n\nCORRECTION: your previous label was kasparro_status={previous_status!r}, but a text search proves "
+        f"the answer names Kasparro here:\n{passages}\n"
+        "Naming Kasparro at all, even only to say there is no data about it, makes the status at least "
+        "\"mentioned\". Re-read the answer and label it again, including negative and evidence for the "
+        "passages above. Return the JSON now."
+    )
+    key = hashlib.sha256((original.key + "|repair1").encode("utf-8")).hexdigest()
+    return LLMRequest(task=original.task, system=original.system, user=original.user + note, schema=original.schema,
+                      key=key, payload=original.payload, max_output_tokens=original.max_output_tokens,
+                      timeout_s=original.timeout_s)

@@ -5,8 +5,10 @@ Principles
 * A claim is credited only if its evidence quote exists verbatim in the answer prose
   (whitespace/non-ASCII tolerant, see rules.locate_quote) AND sits near a Kasparro mention.
 * Unsupported claims are removed and flagged, never silently kept and never silently "fixed" upward.
-* A model that contradicts a deterministic fact (says absent when the name is in the prose) is a
-  FAILURE of that response, not something we guess around.
+* A model that contradicts a deterministic fact (says absent when the name is in the prose) is never
+  guessed around: the pipeline re-asks ONCE with the contradiction spelled out (verify_v2), and if the
+  model still contradicts the text the response FAILS visibly. The code never edits the label itself,
+  because the model's other fields were produced under a belief the text disproves.
 """
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ from dataclasses import dataclass, field
 from .rules import Mention, body_end, find_lookalikes, find_mentions, locate_quote
 from .schema import Extraction
 
-VERIFIER_VERSION = "verify_v1"
+VERIFIER_VERSION = "verify_v2"   # v2: contradiction on presence gets one corrective re-ask before failing
 NEAR_MENTION_CHARS = 500
 AI_ENGINES = {"chatgpt", "gemini", "claude", "perplexity", "copilot", "google", "openai", "bing", "kasparro",
               "google ai mode", "ai mode", "gpt", "gpt-4", "gpt-5"}
@@ -25,6 +27,10 @@ _LIST_MARK = re.compile(r"(?:^|\n)[ \t]*(?:#\s*)?(\d{1,2})[.):][ \t]+$")
 
 class VerificationFailure(Exception):
     pass
+
+
+class PresenceContradiction(VerificationFailure):
+    """The model said 'absent' but the answer's prose literally names the brand."""
 
 
 @dataclass
@@ -72,7 +78,7 @@ def verify(answer: str, ex: Extraction) -> Verified:
         return Verified("absent", False, None, competitors, [], flags)
 
     if ex.kasparro_status == "absent":
-        raise VerificationFailure(
+        raise PresenceContradiction(
             f"model said absent but {len(mentions)} literal mention(s) of the brand exist in the answer prose")
 
     # mention evidence is code-derived (exact by construction)
