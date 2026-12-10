@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from .rules import Mention, body_end, find_lookalikes, find_mentions, locate_quote
 from .schema import Extraction
 
-VERIFIER_VERSION = "verify_v2"   # v2: contradiction on presence gets one corrective re-ask before failing
+VERIFIER_VERSION = "verify_v2"   # v2: presence contradiction gets one corrective re-ask; over-long evidence quotes are dropped, not fatal
 NEAR_MENTION_CHARS = 500
 AI_ENGINES = {"chatgpt", "gemini", "claude", "perplexity", "copilot", "google", "openai", "bing", "kasparro",
               "google ai mode", "ai mode", "gpt", "gpt-4", "gpt-5"}
@@ -57,6 +57,8 @@ def verify(answer: str, ex: Extraction) -> Verified:
     body = answer[:end]
     mentions = find_mentions(answer)
     flags: list[str] = []
+    if ex._dropped_evidence:
+        flags.append(f"evidence_dropped_too_long:{ex._dropped_evidence}")
 
     # competitors: must literally appear in the prose, and not be an AI engine or the brand
     competitors = []

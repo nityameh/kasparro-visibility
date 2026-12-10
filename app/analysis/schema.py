@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
 PROMPT_VERSION = "extract_v1"
 MAX_QUOTE_CHARS = 500
@@ -27,6 +27,8 @@ class Extraction(BaseModel):
     recommendation_rank: Optional[int] = Field(default=None, ge=1, le=50)
     competitors: list[str] = Field(default_factory=list, max_length=MAX_COMPETITORS)
     evidence: list[EvidenceItem] = Field(default_factory=list, max_length=MAX_EVIDENCE)
+    # evidence items the parser discarded for being longer than MAX_QUOTE_CHARS (not part of the model's contract)
+    _dropped_evidence: int = PrivateAttr(default=0)
 
     @field_validator("competitors")
     @classmethod

@@ -18,7 +18,7 @@ from typing import Callable
 from pydantic import ValidationError
 
 from .providers.base import LLMProvider, LLMRequest, ProviderError
-from .schema import Extraction
+from .schema import MAX_QUOTE_CHARS, Extraction
 
 MAX_OUTPUT_CHARS = 20_000
 
@@ -55,8 +55,18 @@ def parse_extraction(text: str | None) -> Extraction:
         data = json.loads(text)
     except json.JSONDecodeError as exc:
         raise ValueError(f"malformed|not valid JSON: {exc.msg}") from exc
+    # An over-long evidence quote is a presentation fault, not a reason to discard the whole labelling.
+    # Drop just that item (the verifier then simply has less support and downgrades conservatively) and say so.
+    dropped = 0
+    if isinstance(data, dict) and isinstance(data.get("evidence"), list):
+        kept = [e for e in data["evidence"]
+                if not (isinstance(e, dict) and isinstance(e.get("quote"), str) and len(e["quote"]) > MAX_QUOTE_CHARS)]
+        dropped = len(data["evidence"]) - len(kept)
+        data = {**data, "evidence": kept}
     try:
-        return Extraction.model_validate(data)
+        ex = Extraction.model_validate(data)
+        ex._dropped_evidence = dropped
+        return ex
     except ValidationError as exc:
         first = exc.errors()[0]
         raise ValueError(f"invalid|schema violation at {'.'.join(map(str, first['loc']))}: {first['msg']}") from exc
